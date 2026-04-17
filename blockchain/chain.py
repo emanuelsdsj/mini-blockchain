@@ -65,6 +65,10 @@ class Blockchain:
                 return False
             if not is_valid_proof(current, self.difficulty):
                 return False
+            # recompute merkle root to catch tampered transactions
+            expected_root = build_merkle_tree([t.to_dict() for t in current.transactions])
+            if current.merkle_root != expected_root:
+                return False
 
         return True
 
